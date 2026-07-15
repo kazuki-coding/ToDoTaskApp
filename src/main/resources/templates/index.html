@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>タスク管理アプリ</title>
+	<style>
+		.completed {
+			text-decoration: line-through;
+			color: gray;
+		}
+	</style>
+</head>
+
+<body>
+
+	<h1>タスク管理</h1>
+
+	<p th:if="${taskTitleNullError}" style="color:red">
+		[[${taskTitleNullError}]]
+	</p>
+
+	<p th:if="${taskTitleDoubleError}" style="color:green">
+		[[${taskTitleDoubleError}]]
+	</p>
+
+	<form th:action="@{/show/add}" method="post">
+		<input type="text" name="title">
+		<button type="submit">追加</button>
+	</form>
+
+	<ul>
+		<li th:each="task : ${tasks}">
+
+			<span th:text="${task.title}" th:classappend="${task.completed} ? 'completed' : ''"></span>
+
+			<form th:action="@{/show/delete/{id}(id=${task.id})}" method="post" style="display:inline">
+				<button type="submit">削除</button>
+			</form>
+
+			<form th:if="${!task.completed}" th:action="@{/show/completed/{id}(id=${task.id})}" method="post"
+				style="display:inline">
+				<button type="submit">完了</button>
+			</form>
+
+			<form th:if="${task.isCompleted}" th:action="@{/show/redo/{id}(id=${task.id})}" method="post"
+				style="display:inline">
+				<button type="submit">完了解除</button>
+			</form>
+
+			<span th:text="|　　　タスク開始日：${task.startDate}　　　タスク終了日：${task.completedDate}|"></span>
+		</li>
+	</ul>
+</body>
+
+</html>
